@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Úvodní strana{% endblock title %}
+
+{% block content %}
+    <a href="{% url "all-books-url" %}">Všechny knihy</a>
+    <h1>Knihy</h1>
+    <form action="/" method='POST'>
+        {% csrf_token %}
+        <fieldset>
+            <legend>Údaje o knize</legend>
+            {{ bookForm }}
+        </fieldset>
+        <button>Odeslat</button>
+    </form>
+{% endblock content %}
