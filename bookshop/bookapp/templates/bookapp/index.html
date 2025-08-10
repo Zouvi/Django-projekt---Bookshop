@@ -1,16 +1,40 @@
 {% extends "base.html" %}
 
-{% block title %}Úvodní strana{% endblock title %}
+{# Definuje titulek stránky, který se zobrazí v záložce prohlížeče. #}
+{% block title %}Úvodní stránka{% endblock title %}
 
+{# Začátek bloku obsahu stránky. #}
 {% block content %}
-    <a href="{% url "all-books-url" %}">Všechny knihy</a>
-    <h1>Knihy</h1>
-    <form action="/" method='POST'>
+    <h1>Knihkupectví</h1>
+    {# Nadpis stránky. #}
+    <p>Vítejte v našem knihkupectví! Můžete si přidat novou knihu do databáze.</p>
+    {# Úvodní text. #}
+
+    <form action="{% url 'home_page' %}" method="post">
+        {# Formulář pro přidání nové knihy. 'action' posílá data na stejnou stránku. #}
         {% csrf_token %}
-        <fieldset>
-            <legend>Údaje o knize</legend>
-            {{ bookForm }}
-        </fieldset>
-        <button>Odeslat</button>
+        {# Ochrana proti CSRF útokům. #}
+        {{ bookForm.as_p }}
+        {# Vykreslí formulář, který byl předán z pohledu (views.py). '.as_p' vykreslí každé pole jako odstavec. #}
+        <button type="submit">Přidat knihu</button>
+        {# Tlačítko pro odeslání formuláře. #}
     </form>
+
+    <hr>
+    {# Vodorovná čára pro oddělení sekcí. #}
+    <h3>Odkazy</h3>
+    {# Nadpis pro sekci odkazů. #}
+    <ul>
+        {# Neuspořádaný seznam odkazů. #}
+        <li><a href="{% url 'all-books-url' %}">Zobrazit všechny knihy</a></li>
+        {# Odkaz na stránku se všemi knihami. #}
+        <li><a href="{% url 'xyluxor-books-url' %}">Zobrazit knihy v obchodě Xyluxor</a></li>
+        {# Odkaz na stránku s knihami obchodu Xyluxor. #}
+        <li><a href="{% url 'xydobro-books-url' %}">Zobrazit knihy v obchodě Xydobro</a></li>
+        {# Odkaz na stránku s knihami obchodu Xydobro. #}
+        <li><a href="{% url 'favorites-page' %}">Seznam oblíbených knih</a></li>
+        {# Odkaz na stránku s oblíbenými knihami. #}
+    </ul>
+
 {% endblock content %}
+{# Konec bloku obsahu. #}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{# Definuje titulek stránky, který se zobrazí v záložce prohlížeče. #}
+{% block title %}Přihlášení{% endblock title %}
+
+{# Začátek bloku obsahu stránky. #}
+{% block content %}
+    <h1>Přihlášení</h1>
+    {# Nadpis stránky. #}
+    <form method="POST">
+        {# Formulář, který odesílá data pomocí metody POST. #}
+        {% csrf_token %}
+        {# Ochrana proti CSRF útokům. #}
+        {{ form.as_p }}
+        {# Vykreslí formulář, který byl předán z pohledu (views.py). '.as_p' vykreslí každé pole jako odstavec. #}
+        <button type="submit">Přihlásit</button>
+        {# Tlačítko pro odeslání formuláře. #}
+    </form>
+    <p><a href="{% url 'home_page' %}">Zpět na úvod</a></p>
+    {# Odkaz pro návrat na úvodní stránku. #}
+{% endblock content %}
+{# Konec bloku obsahu. #}

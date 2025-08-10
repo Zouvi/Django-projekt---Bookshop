@@ -7,6 +7,18 @@
     {% block styles %}{% endblock styles %}
 </head>
 <body>
+    <header>
+        {% if user.is_authenticated %}
+            <p>Vítejte, {{ user.username }}!</p>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Odhlásit</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Přihlášení uživatele</a>
+        {% endif %}
+    </header>
+
     {% block content %}{% endblock content %}
 </body>
 </html>

@@ -1,29 +1,42 @@
 {% extends "base.html" %}
 
-{% block title %}{% endblock title %}
+{# Definuje titulek stránky, který se zobrazí v záložce prohlížeče. #}
+{% block title %}Všechny knihy{% endblock title %}
 
-
+{# Začátek bloku obsahu stránky. #}
 {% block content %}
-    <a href="{% url "home_page" %}">Úvodní strana</a>
     <h1>Všechny knihy</h1>
-    <table border='1'>
-        <tr>
-            <th>Název knihy</th>
-            <th>Cena</th>
-            <th>Akce</th>
-        </tr>
-        {% for one_book in books %}
-            <tr>
-                <td>{{ one_book.name }}</td>
-                <td>{{ one_book.price }}</td>
-                <td>
-                    <a href="{% url "delete-book" one_book.id %}" 
-                    onclick= "return confirm('Opravud chcete smazat tuto knihu?')">Smazat</a> |
-                    <a href="{% url "edit-book" one_book.id %}">Editovat</a>
-                </td>
-            </tr>
+    {# Nadpis stránky. #}
+    <ul>
+        {# Začátek neuspořádaného seznamu. #}
+        {% for book in books %}
+            {# Prochází smyčkou přes všechny knihy, které byly předány z pohledu. #}
+            <li>
+                {# Každá kniha je zobrazena jako položka seznamu. #}
+                {{ book.name }} - {{ book.price }} Kč
+                {# Zobrazí název a cenu knihy. #}
+                <a href="{% url 'delete-book' book.id %}">Smazat</a>
+                {# Odkaz na smazání knihy. Používá URL 'delete-book' s ID knihy. #}
+                <a href="{% url 'edit-book' book.id %}">Upravit</a>
+                {# Odkaz na úpravu knihy. Používá URL 'edit-book' s ID knihy. #}
+
+                {% if user.is_authenticated %}
+                    {# Kontroluje, zda je uživatel přihlášen, a pokud ano, zobrazí formulář pro přidání do oblíbených. #}
+                    <form action="{% url 'favorites-page' %}" method="post" style="display:inline;">
+                        {# Formulář, který odešle data na URL 'favorites-page'. 'style="display:inline;"' zajistí, že se tlačítko zobrazí na stejném řádku jako ostatní prvky. #}
+                        {% csrf_token %}
+                        {# Ochrana proti CSRF útokům, nezbytná pro POST formuláře v Django. #}
+                        <input type="hidden" name="book_id" value="{{ book.id }}">
+                        {# Skryté pole s ID knihy, které se odešle spolu s formulářem. #}
+                        <button type="submit">Přidat do oblíbených</button>
+                        {# Tlačítko pro odeslání formuláře. #}
+                    </form>
+                {% endif %}
+            </li>
         {% endfor %}
-
-    </table>
+    </ul>
+    {# Konec seznamu a smyčky. #}
+    <a href="{% url 'home_page' %}">Zpět na úvod</a>
+    {# Odkaz zpět na úvodní stránku. #}
 {% endblock content %}
-
+{# Konec bloku obsahu. #}

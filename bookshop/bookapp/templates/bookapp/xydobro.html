@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{# Definuje titulek stránky, který se zobrazí v záložce prohlížeče. #}
+{% block title %}Knihy v obchodě Xydobro{% endblock title %}
+
+{# Začátek bloku obsahu stránky. #}
+{% block content %}
+    <h1>Knihy v obchodě Xydobro</h1>
+    {# Nadpis stránky. #}
+    {% if books %}
+        {# Kontroluje, zda seznam knih není prázdný. #}
+        <ul>
+            {# Začátek neuspořádaného seznamu. #}
+            {% for book in books %}
+                {# Prochází smyčkou přes všechny knihy v seznamu. #}
+                <li>{{ book.name }} - {{ book.price }} Kč</li>
+                {# Zobrazí název a cenu každé knihy jako položku seznamu. #}
+            {% endfor %}
+        </ul>
+        {# Konec seznamu a smyčky. #}
+    {% else %}
+        {# Zobrazí tuto zprávu, pokud obchod nemá žádné knihy. #}
+        <p>Tento obchod zatím nemá žádné knihy.</p>
+    {% endif %}
+
+    <p><a href="{% url 'home_page' %}">Zpět na úvodní stránku</a></p>
+    {# Odkaz pro návrat na úvodní stránku. #}
+{% endblock content %}
+{# Konec bloku obsahu. #}

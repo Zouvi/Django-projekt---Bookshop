@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{# Definuje titulek stránky, který se zobrazí v záložce prohlížeče. #}
+{% block title %}Oblíbené knihy{% endblock title %}
+
+{# Začátek bloku obsahu stránky. #}
+{% block content %}
+    <h1>Mé oblíbené knihy</h1>
+    {# Nadpis stránky. #}
+
+    {% if favorite_books %}
+        {# Kontroluje, zda existují nějaké oblíbené knihy. #}
+        <ul>
+            {# Začátek neuspořádaného seznamu. #}
+            {% for book in favorite_books %}
+                {# Prochází smyčkou přes všechny oblíbené knihy. #}
+                <li>{{ book.name }} - {{ book.price }} Kč</li>
+                {# Zobrazí název a cenu každé knihy jako položku seznamu. #}
+            {% endfor %}
+        </ul>
+        {# Konec seznamu a smyčky. #}
+    {% else %}
+        {# Zobrazí zprávu, pokud seznam oblíbených knih neobsahuje žádné položky. #}
+        <p>Nemáte zatím žádné oblíbené knihy.</p>
+    {% endif %}
+
+    <p><a href="{% url 'all-books-url' %}">Přidat další knihy ze seznamu knih</a></p>
+    {# Odkaz pro přidání dalších knih do oblíbených. #}
+    <p><a href="{% url 'home_page' %}">Zpět na úvodní stránku</a></p>
+    {# Odkaz pro návrat na úvodní stránku. #}
+{% endblock content %}
+{# Konec bloku obsahu. #}

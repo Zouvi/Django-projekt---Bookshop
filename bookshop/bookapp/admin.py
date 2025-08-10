@@ -1,5 +1,8 @@
 from django.contrib import admin
-from .models import Book
+from .models import Book, UserProfile, Staff, Shop
 
-# Register your models here.
+# Registrace modelů pro Django admin
 admin.site.register(Book)
+admin.site.register(UserProfile)
+admin.site.register(Staff)
+admin.site.register(Shop)
